@@ -1,0 +1,98 @@
+/* ==========================================================================
+   Zatiya Corporation — Design Tokens
+   Single source of truth. Every other stylesheet reads from here.
+   ========================================================================== */
+:root {
+  /* ---------- Brand ---------- */
+  --primary: #0C5644;
+  --primary-dark: #073C31;
+  --secondary: #147A60;
+  --accent: #22A77A;
+  --mint: #EAF6F2;
+  --light-bg: #F5FAF8;
+  --dark: #24272A;
+  --text: #60686B;
+  --border: #DDE8E4;
+  --white: #FFFFFF;
+
+  --primary-900: #05291F;
+  --primary-200: #BFE3D6;
+  --primary-100: #D6EDE5;
+  --primary-alpha-08: rgba(12, 86, 68, .08);
+  --primary-alpha-14: rgba(12, 86, 68, .14);
+  --primary-alpha-24: rgba(12, 86, 68, .24);
+
+  --ink: var(--dark);
+  --ink-soft: #3A3F42;
+  --muted: var(--text);
+  /* a11y: was #8A9396 (3.1:1 on white) — below WCAG AA for body text. 5.6:1 now. */
+  --subtle: #5F6A6D;
+  --line: var(--border);
+  --line-strong: #C9D9D3;
+  --surface: var(--white);
+  --surface-alt: var(--light-bg);
+  --surface-tint: var(--mint);
+
+  --success: #1E8A5F;  --success-bg: #E6F5EE;
+  --error:   #C2412D;  --error-bg:   #FCEDEA;
+  /* a11y: was #B7791F (3.4:1 on --warning-bg). 5.5:1 now. */
+  --warning: #8A5A12;  --warning-bg: #FDF5E6;
+  --info:    #2B6A8F;  --info-bg:    #E9F2F8;
+
+  /* ---------- Typography ---------- */
+  /* next/font sets --font-manrope and --font-inter on <html>; the fallbacks keep the
+     page readable if a font file fails to load. */
+  --font-heading: var(--font-manrope), "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-body: var(--font-inter), "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  --fs-display: clamp(2.5rem, 1.6rem + 3.9vw, 4rem);
+  --fs-h1: clamp(2.25rem, 1.65rem + 2.6vw, 3.375rem);
+  --fs-h2: clamp(1.875rem, 1.5rem + 1.6vw, 2.75rem);
+  --fs-h3: clamp(1.375rem, 1.22rem + .65vw, 1.75rem);
+  --fs-h4: clamp(1.125rem, 1.06rem + .3vw, 1.3125rem);
+  --fs-lead: clamp(1.0625rem, 1rem + .3vw, 1.25rem);
+  --fs-body: clamp(1rem, .97rem + .12vw, 1.0625rem);
+  --fs-small: .875rem;
+  --fs-xs: .8125rem;
+  --fs-stat: clamp(2.25rem, 1.7rem + 2.4vw, 3.5rem);
+
+  --fw-medium: 500; --fw-semibold: 600; --fw-bold: 700; --fw-heavy: 800;
+  --lh-tight: 1.08; --lh-heading: 1.18; --lh-snug: 1.4; --lh-body: 1.65;
+  --tracking-tight: -.025em; --tracking-heading: -.018em; --tracking-wide: .04em;
+  --measure: 64ch; --measure-narrow: 48ch;
+
+  /* ---------- Layout ---------- */
+  --container: 1280px;
+  --container-narrow: 880px;
+  --gutter: clamp(1.25rem, .8rem + 2vw, 2.5rem);
+  --header-h: 84px;
+  --header-h-compact: 68px;
+
+  --space-1: .25rem; --space-2: .5rem;  --space-3: .75rem; --space-4: 1rem;
+  --space-5: 1.25rem; --space-6: 1.5rem; --space-7: 2rem;  --space-8: 2.5rem;
+  --space-9: 3rem;   --space-10: 4rem;  --space-11: 5rem;  --space-12: 6rem;
+
+  --section-y: clamp(4rem, 2.6rem + 5.6vw, 7.5rem);
+  --section-y-sm: clamp(3rem, 2.2rem + 3.2vw, 5rem);
+
+  /* ---------- Radius ---------- */
+  --radius-xs: 6px; --radius-sm: 10px; --radius-md: 14px;
+  --radius-lg: 22px; --radius-xl: 32px; --radius-full: 999px;
+
+  /* ---------- Elevation ---------- */
+  --shadow-xs: 0 1px 2px rgba(7,60,49,.06);
+  --shadow-sm: 0 2px 6px rgba(7,60,49,.06), 0 1px 2px rgba(7,60,49,.04);
+  --shadow-md: 0 12px 28px -10px rgba(7,60,49,.18), 0 2px 6px rgba(7,60,49,.05);
+  --shadow-lg: 0 28px 60px -22px rgba(7,60,49,.32), 0 6px 14px rgba(7,60,49,.06);
+  --shadow-card: 0 30px 50px -24px rgba(5,41,31,.55);
+  --ring: 0 0 0 4px rgba(34,167,122,.22);
+
+  /* ---------- Motion ---------- */
+  --ease-out: cubic-bezier(.22,1,.36,1);
+  --ease-in-out: cubic-bezier(.65,0,.35,1);
+  --dur-fast: 160ms; --dur-base: 260ms; --dur-slow: 520ms; --dur-reveal: 720ms;
+
+  /* ---------- Layers ---------- */
+  --z-dropdown: 40; --z-header: 50; --z-floating: 60;
+  --z-overlay: 80; --z-drawer: 90; --z-modal: 100;
+}

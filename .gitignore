@@ -1,0 +1,8 @@
+node_modules/
+.next/
+.env.local
+storage/
+.next.new/
+.next.old/
+.next.test/
+.env

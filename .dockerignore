@@ -1,0 +1,14 @@
+node_modules
+.next
+.next.new
+.next.old
+.next.test
+.env.local
+.env
+storage
+tests
+docs
+*.md
+.git
+.gitignore
+npm-debug.log*

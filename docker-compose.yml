@@ -1,0 +1,82 @@
+name: jatiya
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: zatiya
+      POSTGRES_USER: zatiya
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      # Dumps and restores assume a predictable collation.
+      POSTGRES_INITDB_ARGS: "--locale=C --encoding=UTF8"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    # Not published: only the app and `compose exec` reach it.
+    expose:
+      - "5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U zatiya -d zatiya"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  clamav:
+    image: clamav/clamav:1.4
+    restart: unless-stopped
+    volumes:
+      - clamav-db:/var/lib/clamav       # keeps signatures across restarts
+    expose:
+      - "3310"
+    healthcheck:
+      test: ["CMD-SHELL", "clamdcheck.sh || exit 1"]
+      interval: 60s
+      timeout: 15s
+      retries: 5
+      # The first signature download takes several minutes. Uploads fail closed until
+      # it finishes — by design, see lib/documents.js.
+      start_period: 360s
+
+  app:
+    build:
+      context: .
+      args:
+        SITE_URL: ${SITE_URL:?set SITE_URL in .env}
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://zatiya:${POSTGRES_PASSWORD}@db:5432/zatiya
+      # The psql family (createdb, dropdb, pg_dump) does not read DATABASE_URL. These let
+      # scripts/restore-check.sh run with no arguments, as it does on a bare host.
+      PGHOST: db
+      PGUSER: zatiya
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      PGDATABASE: zatiya
+      CLAMD_HOST: clamav
+      CLAMD_PORT: "3310"
+      BACKUP_DIR: /app/backups
+    volumes:
+      - storage:/app/storage          # member uploads — the one thing that must survive
+      - backups:/app/backups
+    # Bound to loopback: TLS is terminated by the host's nginx, which also sets the
+    # X-Forwarded-For that lib/rateLimit.js depends on.
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+      clamav:
+        condition: service_started
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1:3000/ || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+volumes:
+  db-data:
+  storage:
+  backups:
+  clamav-db:
